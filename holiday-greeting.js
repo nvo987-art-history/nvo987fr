@@ -7,15 +7,16 @@
     style.id = "fr-holiday-modal-style";
     style.textContent =
       "@keyframes nvoBackdropIn{from{opacity:0}to{opacity:1}}" +
-      "@keyframes nvoModalIn{from{opacity:0;transform:translate3d(0,22px,0) scale(0.97)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}" +
-      "#fr-holiday-modal-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.72);animation:nvoBackdropIn 0.35s ease-out both;box-sizing:border-box}" +
-      "#fr-holiday-modal{position:relative;width:100%;max-width:420px;padding:34px 22px 26px;background:#141417;color:#f4f4f5;border:1px solid rgba(251,191,36,0.45);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.65);text-align:center;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;animation:nvoModalIn 0.55s cubic-bezier(0.22,1,0.36,1) both;will-change:transform,opacity}" +
-      "#fr-holiday-modal .nvo-hm-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border:1px solid #3f3f46;border-radius:8px;background:#1f1f24;color:#e4e4e7;font-size:18px;line-height:1;cursor:pointer}" +
-      "#fr-holiday-modal .nvo-hm-close:hover,#fr-holiday-modal .nvo-hm-close:focus{background:#fbbf24;color:#111111;border-color:#fbbf24;outline:none}" +
-      "#fr-holiday-modal .nvo-hm-title{margin:6px 0 22px;font-size:22px;font-weight:700;letter-spacing:0.01em;color:#fde68a}" +
-      "#fr-holiday-modal .nvo-hm-btn{display:inline-block;padding:10px 22px;border:none;border-radius:10px;background:#fbbf24;color:#111111;font-size:14px;font-weight:700;cursor:pointer}" +
-      "#fr-holiday-modal .nvo-hm-btn:hover,#fr-holiday-modal .nvo-hm-btn:focus{background:#fde68a;outline:none}" +
-      "@media (prefers-reduced-motion:reduce){#fr-holiday-modal-backdrop,#fr-holiday-modal{animation:none;opacity:1;transform:none}}";
+      "@keyframes nvoModalIn{from{opacity:0;transform:translate3d(0,18px,0) scale(0.98)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}" +
+      "#fr-holiday-modal-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,9,11,0.86);animation:nvoBackdropIn 0.35s ease-out both;box-sizing:border-box}" +
+      "#fr-holiday-modal{position:relative;width:100%;max-width:400px;padding:34px 26px 28px;background:linear-gradient(180deg,#18181b 0%,#111114 100%);color:#f4f4f5;border:1px solid rgba(212,175,55,0.35);border-radius:18px;box-shadow:0 24px 64px rgba(0,0,0,0.8);text-align:center;font-family:Georgia,'Times New Roman',serif;box-sizing:border-box;animation:nvoModalIn 0.55s cubic-bezier(0.22,1,0.36,1) both;will-change:transform,opacity}" +
+      "#fr-holiday-modal .nvo-hm-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border:1px solid rgba(255,255,255,0.14);border-radius:999px;background:transparent;color:#a1a1aa;font-family:system-ui,-apple-system,sans-serif;font-size:17px;line-height:1;cursor:pointer;transition:color 0.2s ease,border-color 0.2s ease,background-color 0.2s ease}" +
+      "#fr-holiday-modal .nvo-hm-close:hover,#fr-holiday-modal .nvo-hm-close:focus{color:#f4f4f5;border-color:rgba(212,175,55,0.6);background:rgba(212,175,55,0.12);outline:none}" +
+      "#fr-holiday-modal .nvo-hm-title{margin:8px auto 18px;font-size:23px;font-weight:500;font-style:italic;letter-spacing:0.02em;line-height:1.35;color:#f3d27a}" +
+      "#fr-holiday-modal .nvo-hm-divider{width:68px;height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,rgba(243,210,122,0.7),transparent)}" +
+      "#fr-holiday-modal .nvo-hm-btn{display:inline-block;padding:9px 24px;border:1px solid rgba(243,210,122,0.55);border-radius:999px;background:rgba(243,210,122,0.1);color:#f3d27a;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease}" +
+      "#fr-holiday-modal .nvo-hm-btn:hover,#fr-holiday-modal .nvo-hm-btn:focus{background:#f3d27a;color:#111114;border-color:#f3d27a;outline:none}" +
+      "@media (prefers-reduced-motion:reduce){#fr-holiday-modal-backdrop,#fr-holiday-modal,.nvo-hm-close,.nvo-hm-btn{animation:none;transition:none;opacity:1;transform:none}}";
     document.head.appendChild(style);
 
     var backdrop = document.createElement("div");
@@ -37,6 +38,10 @@
     title.id = "fr-holiday-modal-title";
     title.className = "nvo-hm-title";
     title.textContent = "Joyeuses fêtes et bonne année !";
+
+    var divider = document.createElement("div");
+    divider.className = "nvo-hm-divider";
+    divider.setAttribute("aria-hidden", "true");
 
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
@@ -67,6 +72,7 @@
 
     modal.appendChild(closeX);
     modal.appendChild(title);
+    modal.appendChild(divider);
     modal.appendChild(closeBtn);
     backdrop.appendChild(modal);
     document.body.appendChild(backdrop);
