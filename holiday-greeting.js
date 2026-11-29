@@ -72,12 +72,12 @@
     var msg = document.createElement("p");
     msg.className = "nvo-hm-msg";
     msg.textContent =
-      "Tous nos vœux de sérénité, de bonheur et de réussite pour la nouvelle année.";
+      "Nous vous souhaitons de belles fêtes et une très belle année.";
 
-    var okBtn = document.createElement("button");
-    okBtn.type = "button";
-    okBtn.className = "nvo-hm-btn";
-    okBtn.textContent = "Merci";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "nvo-hm-btn";
+    closeBtn.textContent = "Fermer";
 
     function closeModal() {
       document.removeEventListener("keydown", onKeyDown);
@@ -93,7 +93,7 @@
     }
 
     closeX.addEventListener("click", closeModal);
-    okBtn.addEventListener("click", closeModal);
+    closeBtn.addEventListener("click", closeModal);
     backdrop.addEventListener("click", function (e) {
       if (e.target === backdrop) {
         closeModal();
@@ -105,7 +105,7 @@
     modal.appendChild(img);
     modal.appendChild(title);
     modal.appendChild(msg);
-    modal.appendChild(okBtn);
+    modal.appendChild(closeBtn);
     backdrop.appendChild(modal);
     document.body.appendChild(backdrop);
   }
