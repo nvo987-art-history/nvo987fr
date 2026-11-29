@@ -12,9 +12,9 @@
       "#fr-holiday-modal{position:relative;width:100%;max-width:440px;padding:36px 28px 30px;background:linear-gradient(135deg,rgba(255,255,255,0.88) 0%,rgba(240,244,248,0.82) 100%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#1e293b;border:1px solid rgba(255,255,255,0.8);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,1);text-align:center;font-family:Georgia,'Times New Roman',serif;box-sizing:border-box;animation:nvoModalIn 0.55s cubic-bezier(0.22,1,0.36,1) both;will-change:transform,opacity}" +
       "#fr-holiday-modal .nvo-hm-close{position:absolute;top:16px;right:16px;z-index:2;width:28px;height:28px;border:none;border-radius:999px;background:rgba(30,41,59,0.06);color:#64748b;font-family:system-ui,-apple-system,sans-serif;font-size:16px;line-height:1;cursor:pointer;transition:background 0.2s ease,color 0.2s ease}" +
       "#fr-holiday-modal .nvo-hm-close:hover,#fr-holiday-modal .nvo-hm-close:focus{background:#be123c;color:#ffffff;outline:none}" +
-      "#fr-holiday-modal .nvo-hm-title{position:relative;margin:0 auto 22px;font-size:24px;font-weight:600;font-style:italic;letter-spacing:0.02em;line-height:1.3;color:#1e3a8a}" +
-      "#fr-holiday-modal .nvo-hm-bells{font-size:28px;margin:0 6px}" +
-      "#fr-holiday-modal .nvo-hm-ornament{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 26px}" +
+      "#fr-holiday-modal .nvo-hm-title{position:relative;margin:0 auto 14px;font-size:24px;font-weight:600;font-style:italic;letter-spacing:0.02em;line-height:1.3;color:#1e3a8a}" +
+      "#fr-holiday-modal .nvo-hm-pair{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 16px;font-size:26px;line-height:1}" +
+      "#fr-holiday-modal .nvo-hm-ornament{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 24px}" +
       "#fr-holiday-modal .nvo-hm-tri{display:inline-flex;width:48px;height:4px;border-radius:999px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,0.1)}" +
       "#fr-holiday-modal .nvo-hm-tri span:nth-child(1){flex:1;background:#1d4ed8}" +
       "#fr-holiday-modal .nvo-hm-tri span:nth-child(2){flex:1;background:#ffffff}" +
@@ -42,10 +42,13 @@
     var title = document.createElement("h2");
     title.id = "fr-holiday-modal-title";
     title.className = "nvo-hm-title";
-    title.innerHTML =
-      '<span class="nvo-hm-bells" role="img" aria-label="Carillon de Noël">🔔</span>' +
-      "Joyeuses fêtes et bonne année !" +
-      '<span class="nvo-hm-bells" role="img" aria-label="Carillon du Nouvel An">🔔</span>';
+    title.textContent = "Joyeuses fêtes et bonne année !";
+
+    var pair = document.createElement("div");
+    pair.className = "nvo-hm-pair";
+    pair.innerHTML =
+      '<span role="img" aria-label="Cloche">🔔</span>' +
+      '<span role="img" aria-label="Gui">🌿</span>';
 
     var ornament = document.createElement("div");
     ornament.className = "nvo-hm-ornament";
@@ -82,6 +85,7 @@
 
     modal.appendChild(closeX);
     modal.appendChild(title);
+    modal.appendChild(pair);
     modal.appendChild(ornament);
     modal.appendChild(closeBtn);
     backdrop.appendChild(modal);
