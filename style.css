@@ -1007,9 +1007,10 @@ th{
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  margin-bottom: 18px;
   transition: 0.25s ease;
 }
-
+   
 .nvo-fav-action-btn:hover,
 .nvo-fav-action-btn:focus {
   color: #050505;
@@ -1027,5 +1028,4 @@ th{
     width: 100%;
     text-align: center;
   }
-}
-   
+} 
