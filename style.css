@@ -948,18 +948,19 @@ th{
 /* ==================================================
    GOOGLE FAVORITES RECOMMENDATION (nvo987.eu)
 ================================================== */
-   .nvo-fav-callout {
-  margin-top: 22px;
-  padding: 18px 22px;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.06), rgba(255, 255, 255, 0.018));
-  border: 1px solid rgba(212, 175, 55, 0.22);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
+   .nvo-fav-callout{
+    margin-top:22px;
+    margin-bottom:28px;
+    padding:18px 22px;
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(212,175,55,.06), rgba(255,255,255,.018));
+    border:1px solid rgba(212,175,55,.22);
+    box-shadow:0 10px 26px rgba(0,0,0,.22);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px 20px;
 }
 
 .nvo-fav-brand {
