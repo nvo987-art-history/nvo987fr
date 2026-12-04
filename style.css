@@ -944,4 +944,95 @@ th{
 
         font-size:17px;
     }
+/* ==================================================
+   GOOGLE FAVORITES RECOMMENDATION (nvo987.eu)
+================================================== */
+
+.nvo-fav-callout{
+    margin-top:22px;
+    padding:18px 22px;
+    border-radius:18px;
+    background:linear-gradient(
+        180deg,
+        rgba(212,175,55,.06),
+        rgba(255,255,255,.018)
+    );
+    border:1px solid rgba(212,175,55,.22);
+    box-shadow:0 10px 26px rgba(0,0,0,.22);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px 20px;
+}
+
+.nvo-fav-brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex:1 1 420px;
+}
+
+.nvo-google-logo{
+    flex:0 0 auto;
+    width:30px;
+    height:30px;
+    margin:0;
+    border-radius:0;
+    box-shadow:none;
+}
+
+.nvo-google-logo:hover{
+    transform:none;
+    box-shadow:none;
+}
+
+.nvo-fav-copy-title{
+    margin:0 0 4px;
+    font-size:1rem;
+    font-weight:600;
+    color:#fff;
+}
+
+.nvo-fav-copy-text{
+    margin:0;
+    font-size:.93rem;
+    line-height:1.55;
+    color:var(--text-soft);
+}
+
+.nvo-fav-action-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 20px;
+    border-radius:999px;
+    background:rgba(212,175,55,.14);
+    border:1px solid rgba(212,175,55,.38);
+    color:var(--gold-light);
+    font-size:.9rem;
+    font-weight:600;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:.25s ease;
+}
+
+.nvo-fav-action-btn:hover,
+.nvo-fav-action-btn:focus{
+    color:#050505;
+    background:var(--gold);
+    border-color:var(--gold-light);
+    transform:translateY(-1px);
+}
+
+@media (max-width:768px){
+    .nvo-fav-callout{
+        padding:16px;
+        border-radius:16px;
+    }
+
+    .nvo-fav-action-btn{
+        width:100%;
+        text-align:center;
+    }
 }
