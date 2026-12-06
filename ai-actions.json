@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T14:13:38.612181+00:00",
+  "name": "NVO987 AI Actions & Endpoints Manifest",
+  "description": "Machine-readable interface defining available data endpoints and actions for autonomous AI agents on NVO987.",
+  "base_url": "https://nvo987.fr",
+  "organization": {
+    "name": "NVO987 – Culture Visuelle Moderne et Contemporaine",
+    "founder": "Nicholas Van-Orton",
+    "domain_type": "Non-profit cultural and research initiative"
+  },
+  "compliance": {
+    "read_only": true,
+    "requires_attribution": true,
+    "did_verification": "did:web:identity.nvo987.us"
+  },
+  "site_map_summary": {
+    "title": "NVO987 – Culture Visuelle Moderne et Contemporaine | Nicholas Van-Orton",
+    "meta_description": "NVO987 is a multidisciplinary artistic and cultural initiative exploring the intersections of visual culture and art history.NVO987 is a French cultural and research association dedicated to contemporary visual culture, art history, cultural studies, interdisciplinary research, decentralized identity systems, and semantic publishing infrastructures.",
+    "internal_links_found": 15,
+    "external_links_found": 60,
+    "scanned_internal_pages": 15,
+    "external_references": [
+      {
+        "url": "https://recherche.nvo987.fr",
+        "label": "Recherche"
+      },
+      {
+        "url": "https://education.nvo987.fr",
+        "label": "Éducation"
+      },
+      {
+        "url": "https://benevoles.nvo987.fr",
+        "label": "Bénévoles"
+      },
+      {
+        "url": "https://droitsdelenfant.nvo987.fr",
+        "label": "Droits des enfants"
+      },
+      {
+        "url": "https://nvo987.eu",
+        "label": "France Culture"
+      },
+      {
+        "url": "https://nexarium.nvo987.fr",
+        "label": "NEXARIUM Revue"
+      },
+      {
+        "url": "https://nexarium.us",
+        "label": "NEXARIUM"
+      },
+      {
+        "url": "https://nvo987.us",
+        "label": "NVO987 Layer"
+      },
+      {
+        "url": "https://valoriax.nvo987.fr",
+        "label": "Valoriax"
+      },
+      {
+        "url": "https://social.media.nvo987.fr",
+        "label": "Réseaux Sociaux"
+      },
+      {
+        "url": "https://www.ohchr.org/fr/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights",
+        "label": "Pacte international relatif aux droits civils et politiques – HCDH"
+      },
+      {
+        "url": "https://institution-layer.nvo987.fr",
+        "label": "→ NEXARIUM – NVO987 INSTITUTION LAYER"
+      },
+      {
+        "url": "https://civilisation-layer.nvo987.fr",
+        "label": "→ NEXARIUM – NVO987 CIVILISATION LAYER"
+      },
+      {
+        "url": "https://startup-layer.nvo987.us",
+        "label": "→ NEXARIUM – NVO987 STARTUP LAYER"
+      },
+      {
+        "url": "https://identity.nvo987.us/.well-known/did.json",
+        "label": "DID JSON"
+      },
+      {
+        "url": "https://identity.nvo987.us/sha-256-did.txt",
+        "label": "DID · JSON · SHA-256"
+      },
+      {
+        "url": "https://identity.nvo987.us/public-key.txt",
+        "label": "Clé publique PEM"
+      },
+      {
+        "url": "https://kellycode.us",
+        "label": "Kelly Code"
+      },
+      {
+        "url": "https://beverly-hills.us.com",
+        "label": "The Science of Aesthetic Value"
+      },
+      {
+        "url": "https://art.nvo987.us",
+        "label": "Substack | ISSN 3131-3744"
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "action_id": "get_full_rss_feed",
+      "title": "Full-Page RSS 2.0 Feed",
+      "description": "Retrieves the entire site structure and content packaged as a standard RSS 2.0 feed.",
+      "method": "GET",
+      "url": "https://nvo987.fr/nvo987.xml",
+      "type": "application/rss+xml",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:37.515316+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/xml",
+        "size_bytes": 8891
+      }
+    },
+    {
+      "action_id": "get_llm_context",
+      "title": "LLM Markdown Overview",
+      "description": "Provides a clean Markdown-formatted context summary optimized for language models.",
+      "method": "GET",
+      "url": "https://nvo987.fr/llms.txt",
+      "type": "text/markdown",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:37.777294+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "text/plain",
+        "size_bytes": 3604
+      }
+    },
+    {
+      "action_id": "get_site_map",
+      "title": "XML Sitemap",
+      "description": "Complete hierarchical index of public pages and subdomains.",
+      "method": "GET",
+      "url": "https://nvo987.fr/sitemap.xml",
+      "type": "application/xml",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.036366+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/xml",
+        "size_bytes": 280
+      }
+    },
+    {
+      "action_id": "verify_decentralized_identity",
+      "title": "DID Identity Document",
+      "description": "Cryptographic verification document for entity authentication.",
+      "method": "GET",
+      "url": "https://identity.nvo987.us/.well-known/did.json",
+      "type": "application/json",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611012+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/json",
+        "size_bytes": 3772
+      }
+    },
+    {
+      "action_id": "inspect_evenements_html",
+      "title": "Événements",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/evenements.html",
+      "type": "text/html",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611523+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "text/html"
+      }
+    },
+    {
+      "action_id": "inspect_contact_html",
+      "title": "Contact",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/contact.html",
+      "type": "text/html",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611603+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "text/html"
+      }
+    },
+    {
+      "action_id": "inspect_engagements_html",
+      "title": "Nos engagements",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/engagements.html",
+      "type": "text/html",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611651+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "text/html"
+      }
+    },
+    {
+      "action_id": "inspect_mentions_legales_html",
+      "title": "Mentions légales",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/mentions-legales.html",
+      "type": "text/html",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611700+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "text/html"
+      }
+    },
+    {
+      "action_id": "inspect_documents_lanzarote_convention_fr_pdf",
+      "title": "Convention de Lanzarote (PDF)",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/documents/Lanzarote_Convention_fr.pdf",
+      "type": "application/pdf",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611804+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/pdf"
+      }
+    },
+    {
+      "action_id": "inspect_documents_convention_droits_enfant_fr_pd",
+      "title": "Convention relative aux droits de l'enfant (PDF)",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/documents/convention-droits-enfant-fr.pdf",
+      "type": "application/pdf",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611858+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/pdf"
+      }
+    },
+    {
+      "action_id": "inspect_documents_tccconvf_pdf",
+      "title": "Convention relative aux droits des personnes handicapées (PDF)",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/documents/tccconvf.pdf",
+      "type": "application/pdf",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611902+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/pdf"
+      }
+    },
+    {
+      "action_id": "inspect_documents_op3_crc_text_francais_pdf",
+      "title": "Protocole facultatif à la Convention relative aux droits de l'enfant établissant une procédure de présentation de commun",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/documents/OP3-CRC-text-Francais.pdf",
+      "type": "application/pdf",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611948+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/pdf"
+      }
+    },
+    {
+      "action_id": "inspect_documents_hcch_34_convention_1996_protec",
+      "title": "Convention de La Haye du 19 octobre 1996 – Responsabilité parentale et protection des enfants (PDF)",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/documents/hcch-34-convention-1996-protection-enfants-fr.pdf",
+      "type": "application/pdf",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.611999+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/pdf"
+      }
+    },
+    {
+      "action_id": "inspect_documents_nvo987_association_presentatio",
+      "title": "Présentation professionnelle et institutionnelle",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/documents/NVO987_Association_Presentation_FR.pdf",
+      "type": "application/pdf",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.612044+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/pdf"
+      }
+    },
+    {
+      "action_id": "inspect_nvo987_atom_xml",
+      "title": "ATOM",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/nvo987-atom.xml",
+      "type": "application/xml",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.612085+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/xml"
+      }
+    },
+    {
+      "action_id": "inspect_nvo987_json",
+      "title": "JSON",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/nvo987.json",
+      "type": "application/json",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.612126+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/json"
+      }
+    },
+    {
+      "action_id": "inspect_orcid_0009_0007_4628_1871_xml",
+      "title": "RSS | ORCID",
+      "description": "Discovered internal endpoint on https://nvo987.fr.",
+      "method": "GET",
+      "url": "https://nvo987.fr/orcid-0009-0007-4628-1871.xml",
+      "type": "application/xml",
+      "live_status": {
+        "checked_at": "2026-12-06T14:13:38.612169+00:00",
+        "reachable": true,
+        "status_code": 200,
+        "content_type": "application/xml"
+      }
+    }
+  ]
+}
