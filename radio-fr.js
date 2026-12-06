@@ -6,8 +6,7 @@
       { name: "France Culture", url: "https://www.radiofrance.fr/franceculture" },
       { name: "FIP", url: "https://www.radiofrance.fr/fip" },
       { name: "France Inter", url: "https://www.radiofrance.fr/franceinter" },
-      { name: "France Info", url: "https://www.radiofrance.fr/franceinfo" },
-      { name: "RFI", url: "https://www.rfi.fr/fr/" }
+      { name: "France Info", url: "https://www.radiofrance.fr/franceinfo" }
     ];
 
     var style = document.createElement("style");
