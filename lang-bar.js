@@ -18,6 +18,13 @@
       INPUT: true
     };
 
+    function getCurrentPageKey() {
+      var path = window.location.pathname || "";
+      var fileName = path.split("/").pop();
+      if (!fileName) return "index.html";
+      return fileName;
+    }
+
     var style = document.createElement("style");
     style.textContent =
       "#nvo-lang-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:calc(100% - 16px);max-width:680px;margin:12px auto;padding:12px 14px;background:#18181b;color:#f4f4f5;border:1px solid #3f3f46;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.4;box-sizing:border-box}" +
@@ -60,7 +67,9 @@
     var textNodes = collectTextNodes();
 
     function switchPageTexts(lang) {
-      var dict = window.NVO_INDEX_EN || {};
+      var allDict = window.NVO_TRANSLATIONS_EN || {};
+      var pageKey = getCurrentPageKey();
+      var pageDict = allDict[pageKey] || allDict["index.html"] || {};
 
       textNodes.forEach(function (node) {
         var frOriginal = originalTexts.get(node);
@@ -68,7 +77,7 @@
 
         if (lang === "en") {
           var key = frOriginal.trim();
-          var translated = dict[key];
+          var translated = pageDict[key];
           if (translated) {
             var leading = frOriginal.slice(0, frOriginal.length - frOriginal.trimStart().length);
             var trailing = frOriginal.slice(frOriginal.trimEnd().length);
