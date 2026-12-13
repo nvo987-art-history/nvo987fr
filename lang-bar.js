@@ -3,11 +3,20 @@
     if (document.getElementById("nvo-lang-bar")) return;
 
     var langs = [
-      { code: "en", label: "ENG" },
-      { code: "fr", label: "FR" }
+      { code: "fr", label: "FR" },
+      { code: "en", label: "ENG" }
     ];
 
     var storageKey = "nvo987_lang";
+    var skipTags = {
+      SCRIPT: true,
+      STYLE: true,
+      NOSCRIPT: true,
+      CODE: true,
+      PRE: true,
+      TEXTAREA: true,
+      INPUT: true
+    };
 
     var style = document.createElement("style");
     style.textContent =
@@ -29,6 +38,47 @@
     bar.appendChild(title);
 
     var buttons = [];
+    var originalTexts = new WeakMap();
+
+    function collectTextNodes() {
+      var nodes = [];
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!node.parentElement) continue;
+        if (bar.contains(node.parentElement)) continue;
+        if (skipTags[node.parentElement.tagName]) continue;
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        if (!originalTexts.has(node)) {
+          originalTexts.set(node, node.nodeValue);
+        }
+        nodes.push(node);
+      }
+      return nodes;
+    }
+
+    var textNodes = collectTextNodes();
+
+    function switchPageTexts(lang) {
+      var dict = window.NVO_INDEX_EN || {};
+
+      textNodes.forEach(function (node) {
+        var frOriginal = originalTexts.get(node);
+        if (typeof frOriginal !== "string") return;
+
+        if (lang === "en") {
+          var key = frOriginal.trim();
+          var translated = dict[key];
+          if (translated) {
+            var leading = frOriginal.slice(0, frOriginal.length - frOriginal.trimStart().length);
+            var trailing = frOriginal.slice(frOriginal.trimEnd().length);
+            node.nodeValue = leading + translated + trailing;
+          }
+        } else {
+          node.nodeValue = frOriginal;
+        }
+      });
+    }
 
     function applyLang(lang) {
       var selected = lang === "en" ? "en" : "fr";
@@ -47,9 +97,7 @@
         }
       });
 
-      document.dispatchEvent(
-        new CustomEvent("nvo:langchange", { detail: { lang: selected } })
-      );
+      switchPageTexts(selected);
     }
 
     langs.forEach(function (item) {
