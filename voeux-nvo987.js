@@ -1,10 +1,6 @@
 (() => {
-  const TEXT = {
-    title: "Joyeuses Fêtes & Bonne Année 2027",
-    message:
-      "Toute l’équipe d’NVO987 vous souhaite d’excellentes fêtes de fin d’année et une belle année 2027.",
-    button: "Fermer"
-  };
+  const TITLE = "Joyeuses Fêtes & Bonne Année 2027";
+  const BUTTON_TEXT = "Fermer";
 
   function showPopup() {
     if (document.getElementById("nvo987-popup-overlay")) return;
@@ -24,9 +20,14 @@
       }
       #nvo987-popup-window {
         position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         width: 100%;
         max-width: 400px;
-        padding: 28px 22px 22px;
+        min-height: 180px;
+        padding: 36px 24px 24px;
         border-radius: 14px;
         background: #141418;
         color: #f5f2e9;
@@ -49,15 +50,11 @@
         color: #fff;
       }
       #nvo987-popup-window h2 {
-        margin: 0 0 12px;
+        margin: auto 0 22px;
         font-size: 22px;
+        line-height: 1.3;
+        text-align: center;
         color: #f0cf6b;
-      }
-      #nvo987-popup-window p {
-        margin: 0 0 20px;
-        font-size: 15px;
-        line-height: 1.5;
-        color: #e2ddd0;
       }
       #nvo987-popup-btn {
         padding: 10px 22px;
@@ -79,9 +76,8 @@
     overlay.innerHTML = `
       <div id="nvo987-popup-window">
         <button type="button" id="nvo987-popup-x" aria-label="Fermer">&times;</button>
-        <h2>${TEXT.title}</h2>
-        <p>${TEXT.message}</p>
-        <button type="button" id="nvo987-popup-btn">${TEXT.button}</button>
+        <h2>${TITLE}</h2>
+        <button type="button" id="nvo987-popup-btn">${BUTTON_TEXT}</button>
       </div>
     `;
 
