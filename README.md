@@ -113,8 +113,6 @@ The technical backbone of NVO987 is **NEXARIUM – Open Decentralized Web Infras
 | **Substack** | `https://nvo987.substack.com/feed` |
 | **Bluesky** | `https://bsky.app/profile/did:plc:r3vfu3t4prpmm6nswgctlibz/rss` |
 | **YouTube** | `https://www.youtube.com/feeds/videos.xml?channel_id=UCJ0DNeZ242z2HOYcDF7o-kg` |
-| **Gravatar** | `https://nvo987.fr/nvo987-gravatar-profile-rss.xml` |
-| **ORCID** | `https://nvo987.fr/orcid-0009-0007-4628-1871.xml` |
 
 ## HTML Architecture & Schema.org Graph
 
