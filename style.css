@@ -141,9 +141,9 @@ main {
 ========================= */
 
 nav {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
+    position: relative;
+    top: auto;
+    z-index: 1; 
 
     display: flex;
     flex-wrap: wrap;
