@@ -1563,3 +1563,34 @@ th {
         transform: none;
     }
 }
+
+/* 25. LAST UPDATED — Dátum a kép alatt */
+
+.last-updated {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 12px auto 24px;
+    color: #bdbdbd;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.last-updated svg {
+    display: block;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    color: #d4af37;
+}
+
+@media (min-width: 1025px) {
+    .last-updated {
+        font-size: 1.05rem;
+        margin-top: 16px;
+    }
+}
