@@ -13,11 +13,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 16px;
-        background: rgba(10, 9, 8, 0.94);
+        padding: 20px;
+        background: rgba(10, 9, 8, 0.78);
         backdrop-filter: blur(4px);
         transition: opacity 0.35s ease;
-        overflow-y: auto;
       }
       #introOverlay.is-hidden {
         opacity: 0;
@@ -25,29 +24,30 @@
       }
       #introOverlay .intro-box {
         position: relative;
-        width: min(94vw, 900px);
-        max-height: 90dvh;
+        width: min(82vw, 420px);
+        max-height: 60dvh;
         display: flex;
         flex-direction: column;
         border-radius: 14px;
         overflow: hidden;
-        border: 1px solid rgba(212, 175, 55, 0.45);
+        border: 1px solid rgba(212, 175, 55, 0.55);
         background: #000;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
       }
       #introOverlay .intro-bar {
         flex: 0 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding: 8px 12px;
+        gap: 8px;
+        padding: 7px 10px;
         background: #141311;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
       #introOverlay .intro-title {
         font-size: 12px;
         color: #f3efe6;
-        opacity: 0.85;
+        opacity: 0.9;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -55,15 +55,15 @@
       #introOverlay .intro-controls {
         flex: 0 0 auto;
         display: flex;
-        gap: 8px;
+        gap: 6px;
       }
       #introOverlay .intro-btn {
-        padding: 5px 11px;
+        padding: 4px 10px;
         border-radius: 999px;
         border: 1px solid rgba(229, 193, 88, 0.7);
         background: rgba(0, 0, 0, 0.78);
         color: #f3efe6;
-        font-size: 12px;
+        font-size: 11px;
         cursor: pointer;
         white-space: nowrap;
       }
@@ -71,15 +71,15 @@
         flex: 1 1 auto;
         min-height: 0;
         width: 100%;
-        height: auto;
+        height: 100%;
         object-fit: contain;
         display: block;
         background: #000;
       }
       #introOverlay .intro-status {
         flex: 0 0 auto;
-        padding: 8px 12px;
-        font-size: 12px;
+        padding: 6px 10px;
+        font-size: 11px;
         color: #f3efe6;
         background: #1b1916;
       }
