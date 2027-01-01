@@ -1,6 +1,5 @@
 (function () {
   const VIDEO_SRC = '/video/nvo.mp4';
-  const MAX_FALLBACK_MS = 15000;
 
   function initIntro() {
     if (document.getElementById('introOverlay')) return;
@@ -15,7 +14,7 @@
         align-items: center;
         justify-content: center;
         padding: 16px;
-        background: rgba(10, 9, 8, 0.92);
+        background: rgba(10, 9, 8, 0.94);
         backdrop-filter: blur(4px);
         transition: opacity 0.35s ease;
       }
@@ -25,11 +24,10 @@
       }
       #introOverlay .intro-box {
         position: relative;
-        width: min(92vw, 720px);
-        height: min(72vh, 460px);
+        width: min(94vw, 900px);
+        max-height: 82vh;
         display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-direction: column;
         border-radius: 14px;
         overflow: hidden;
         border: 1px solid rgba(212, 175, 55, 0.45);
@@ -37,20 +35,31 @@
       }
       #introOverlay .intro-video {
         width: 100%;
-        height: 100%;
+        max-height: calc(82vh - 52px);
         object-fit: contain;
         display: block;
+        background: #000;
+      }
+      #introOverlay .intro-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 12px;
+        background: #141311;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      #introOverlay .intro-title {
+        font-size: 12px;
+        color: #f3efe6;
+        opacity: 0.85;
       }
       #introOverlay .intro-controls {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        z-index: 2;
         display: flex;
         gap: 8px;
       }
       #introOverlay .intro-btn {
-        padding: 6px 11px;
+        padding: 5px 11px;
         border-radius: 999px;
         border: 1px solid rgba(229, 193, 88, 0.7);
         background: rgba(0, 0, 0, 0.78);
@@ -59,15 +68,10 @@
         cursor: pointer;
       }
       #introOverlay .intro-status {
-        position: absolute;
-        bottom: 10px;
-        left: 12px;
-        z-index: 2;
+        padding: 8px 12px;
         font-size: 12px;
         color: #f3efe6;
-        background: rgba(0, 0, 0, 0.65);
-        padding: 4px 8px;
-        border-radius: 6px;
+        background: #1b1916;
       }
     `;
     document.head.appendChild(style);
@@ -76,14 +80,17 @@
     overlay.id = 'introOverlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Intro video');
+    overlay.setAttribute('aria-label', 'Featured video');
     overlay.innerHTML = `
       <div class="intro-box">
-        <div class="intro-controls">
-          <button type="button" id="introSoundBtn" class="intro-btn" hidden>Sound on</button>
-          <button type="button" id="introCloseBtn" class="intro-btn" aria-label="Close video">Close ×</button>
+        <div class="intro-bar">
+          <span class="intro-title">NVO987 — Featured video</span>
+          <div class="intro-controls">
+            <button type="button" id="introSoundBtn" class="intro-btn" hidden>Play with sound</button>
+            <button type="button" id="introCloseBtn" class="intro-btn" aria-label="Close video">Close ×</button>
+          </div>
         </div>
-        <video id="introVideo" class="intro-video" playsinline preload="auto">
+        <video id="introVideo" class="intro-video" controls playsinline preload="metadata">
           <source src="${VIDEO_SRC}" type="video/mp4">
         </video>
         <div id="introStatus" class="intro-status" hidden></div>
@@ -97,7 +104,6 @@
     const statusEl = overlay.querySelector('#introStatus');
 
     let closed = false;
-    let endTimer = null;
 
     function showStatus(msg) {
       statusEl.textContent = msg;
@@ -107,7 +113,6 @@
     function closeIntro() {
       if (closed) return;
       closed = true;
-      clearTimeout(endTimer);
       overlay.classList.add('is-hidden');
       video.pause();
       setTimeout(() => overlay.remove(), 380);
@@ -115,31 +120,21 @@
 
     video.addEventListener('playing', () => {
       statusEl.hidden = true;
-      const durationMs =
-        Number.isFinite(video.duration) && video.duration > 0
-          ? Math.round(video.duration * 1000) + 1500
-          : MAX_FALLBACK_MS;
-      clearTimeout(endTimer);
-      endTimer = setTimeout(closeIntro, durationMs);
+      if (!video.muted) soundBtn.hidden = true;
     });
 
     video.addEventListener('error', () => {
-      clearTimeout(endTimer);
       showStatus('Video could not be loaded.');
     });
 
     video.muted = false;
-    video.play()
-      .then(() => {
-        soundBtn.hidden = true;
-      })
-      .catch(() => {
-        video.muted = true;
-        soundBtn.hidden = false;
-        video.play().catch(() => {
-          showStatus('Click "Sound on" or "Close ×".');
-        });
+    video.play().catch(() => {
+      video.muted = true;
+      soundBtn.hidden = false;
+      video.play().catch(() => {
+        showStatus('Click "Play with sound" or use the player controls.');
       });
+    });
 
     soundBtn.addEventListener('click', async () => {
       video.muted = false;
@@ -148,12 +143,14 @@
         soundBtn.hidden = true;
         statusEl.hidden = true;
       } catch (_) {
-        showStatus('Unable to enable sound automatically.');
+        showStatus('Click the player play button to enable sound.');
       }
     });
 
     closeBtn.addEventListener('click', closeIntro);
-    video.addEventListener('ended', closeIntro);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeIntro();
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeIntro();
     });
