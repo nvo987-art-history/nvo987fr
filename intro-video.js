@@ -17,6 +17,7 @@
         background: rgba(10, 9, 8, 0.94);
         backdrop-filter: blur(4px);
         transition: opacity 0.35s ease;
+        overflow-y: auto;
       }
       #introOverlay.is-hidden {
         opacity: 0;
@@ -25,7 +26,7 @@
       #introOverlay .intro-box {
         position: relative;
         width: min(94vw, 900px);
-        max-height: 82vh;
+        max-height: 90dvh;
         display: flex;
         flex-direction: column;
         border-radius: 14px;
@@ -33,14 +34,8 @@
         border: 1px solid rgba(212, 175, 55, 0.45);
         background: #000;
       }
-      #introOverlay .intro-video {
-        width: 100%;
-        max-height: calc(82vh - 52px);
-        object-fit: contain;
-        display: block;
-        background: #000;
-      }
       #introOverlay .intro-bar {
+        flex: 0 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -53,8 +48,12 @@
         font-size: 12px;
         color: #f3efe6;
         opacity: 0.85;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       #introOverlay .intro-controls {
+        flex: 0 0 auto;
         display: flex;
         gap: 8px;
       }
@@ -66,8 +65,19 @@
         color: #f3efe6;
         font-size: 12px;
         cursor: pointer;
+        white-space: nowrap;
+      }
+      #introOverlay .intro-video {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        background: #000;
       }
       #introOverlay .intro-status {
+        flex: 0 0 auto;
         padding: 8px 12px;
         font-size: 12px;
         color: #f3efe6;
@@ -80,14 +90,14 @@
     overlay.id = 'introOverlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Featured video');
+    overlay.setAttribute('aria-label', 'Vidéo à la une');
     overlay.innerHTML = `
       <div class="intro-box">
         <div class="intro-bar">
-          <span class="intro-title">NVO987 — Featured video</span>
+          <span class="intro-title">NVO987 — Vidéo à la une</span>
           <div class="intro-controls">
-            <button type="button" id="introSoundBtn" class="intro-btn" hidden>Play with sound</button>
-            <button type="button" id="introCloseBtn" class="intro-btn" aria-label="Close video">Close ×</button>
+            <button type="button" id="introSoundBtn" class="intro-btn" hidden>Avec le son</button>
+            <button type="button" id="introCloseBtn" class="intro-btn" aria-label="Fermer la vidéo">Fermer ×</button>
           </div>
         </div>
         <video id="introVideo" class="intro-video" controls playsinline preload="metadata">
@@ -124,7 +134,7 @@
     });
 
     video.addEventListener('error', () => {
-      showStatus('Video could not be loaded.');
+      showStatus('Impossible de charger la vidéo.');
     });
 
     video.muted = false;
@@ -132,7 +142,7 @@
       video.muted = true;
       soundBtn.hidden = false;
       video.play().catch(() => {
-        showStatus('Click "Play with sound" or use the player controls.');
+        showStatus('Cliquez sur « Avec le son » ou utilisez le lecteur.');
       });
     });
 
@@ -143,7 +153,7 @@
         soundBtn.hidden = true;
         statusEl.hidden = true;
       } catch (_) {
-        showStatus('Click the player play button to enable sound.');
+        showStatus('Cliquez sur lecture dans le lecteur pour activer le son.');
       }
     });
 
