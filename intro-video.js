@@ -1,6 +1,6 @@
 (function () {
   const VIDEO_SRC = '/video/nvo.mp4';
-  const MAX_MS = 10000;
+  const MAX_FALLBACK_MS = 15000;
 
   function initIntro() {
     if (document.getElementById('introOverlay')) return;
@@ -25,8 +25,8 @@
       }
       #introOverlay .intro-box {
         position: relative;
-        width: min(92vw, 480px); /* állítható szélesség */
-        height: min(72vh, 520px); /* állítható magasság — ne legyen szalag */
+        width: min(92vw, 720px);
+        height: min(72vh, 460px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -38,7 +38,7 @@
       #introOverlay .intro-video {
         width: 100%;
         height: 100%;
-        object-fit: contain; /* megőrzi a videó eredeti arányát, nem torzít */
+        object-fit: contain;
         display: block;
       }
       #introOverlay .intro-controls {
@@ -58,6 +58,17 @@
         font-size: 12px;
         cursor: pointer;
       }
+      #introOverlay .intro-status {
+        position: absolute;
+        bottom: 10px;
+        left: 12px;
+        z-index: 2;
+        font-size: 12px;
+        color: #f3efe6;
+        background: rgba(0, 0, 0, 0.65);
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
     `;
     document.head.appendChild(style);
 
@@ -65,16 +76,17 @@
     overlay.id = 'introOverlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Bevezető videó');
+    overlay.setAttribute('aria-label', 'Intro video');
     overlay.innerHTML = `
       <div class="intro-box">
         <div class="intro-controls">
-          <button type="button" id="introSoundBtn" class="intro-btn" hidden>🔊 Hang</button>
-          <button type="button" id="introCloseBtn" class="intro-btn" aria-label="Videó bezárása">Fermer ×</button>
+          <button type="button" id="introSoundBtn" class="intro-btn" hidden>Sound on</button>
+          <button type="button" id="introCloseBtn" class="intro-btn" aria-label="Close video">Close ×</button>
         </div>
         <video id="introVideo" class="intro-video" playsinline preload="auto">
           <source src="${VIDEO_SRC}" type="video/mp4">
         </video>
+        <div id="introStatus" class="intro-status" hidden></div>
       </div>
     `;
     document.body.appendChild(overlay);
@@ -82,41 +94,62 @@
     const video = overlay.querySelector('#introVideo');
     const closeBtn = overlay.querySelector('#introCloseBtn');
     const soundBtn = overlay.querySelector('#introSoundBtn');
+    const statusEl = overlay.querySelector('#introStatus');
 
     let closed = false;
-    let fallbackTimer = null;
+    let endTimer = null;
 
-    function armFallback(ms) {
-      clearTimeout(fallbackTimer);
-      fallbackTimer = setTimeout(closeIntro, ms);
+    function showStatus(msg) {
+      statusEl.textContent = msg;
+      statusEl.hidden = false;
     }
 
     function closeIntro() {
       if (closed) return;
       closed = true;
-      clearTimeout(fallbackTimer);
+      clearTimeout(endTimer);
       overlay.classList.add('is-hidden');
       video.pause();
       setTimeout(() => overlay.remove(), 380);
     }
 
-    video.muted = false;
-    video.play().then(() => {
-      soundBtn.hidden = true;
-      armFallback(MAX_MS);
-    }).catch(() => {
-      video.muted = true;
-      soundBtn.hidden = false;
-      video.play().catch(() => {});
-      armFallback(MAX_MS);
+    video.addEventListener('playing', () => {
+      statusEl.hidden = true;
+      const durationMs =
+        Number.isFinite(video.duration) && video.duration > 0
+          ? Math.round(video.duration * 1000) + 1500
+          : MAX_FALLBACK_MS;
+      clearTimeout(endTimer);
+      endTimer = setTimeout(closeIntro, durationMs);
     });
+
+    video.addEventListener('error', () => {
+      clearTimeout(endTimer);
+      showStatus('Video could not be loaded.');
+    });
+
+    video.muted = false;
+    video.play()
+      .then(() => {
+        soundBtn.hidden = true;
+      })
+      .catch(() => {
+        video.muted = true;
+        soundBtn.hidden = false;
+        video.play().catch(() => {
+          showStatus('Click "Sound on" or "Close ×".');
+        });
+      });
 
     soundBtn.addEventListener('click', async () => {
       video.muted = false;
       try {
         await video.play();
         soundBtn.hidden = true;
-      } catch (_) {}
+        statusEl.hidden = true;
+      } catch (_) {
+        showStatus('Unable to enable sound automatically.');
+      }
     });
 
     closeBtn.addEventListener('click', closeIntro);
