@@ -17,6 +17,7 @@
         background: rgba(10, 9, 8, 0.78);
         backdrop-filter: blur(4px);
         transition: opacity 0.35s ease;
+        overflow-y: auto;
       }
       #introOverlay.is-hidden {
         opacity: 0;
@@ -28,6 +29,7 @@
         max-height: 60dvh;
         display: flex;
         flex-direction: column;
+        padding-bottom: 12px;
         border-radius: 14px;
         overflow: hidden;
         border: 1px solid rgba(212, 175, 55, 0.55);
@@ -70,9 +72,11 @@
       #introOverlay .intro-video {
         flex: 1 1 auto;
         min-height: 0;
-        width: 100%;
+        width: calc(100% - 16px);
         height: 100%;
+        margin: 8px auto 0;
         object-fit: contain;
+        border-radius: 8px;
         display: block;
         background: #000;
       }
@@ -125,7 +129,12 @@
       closed = true;
       overlay.classList.add('is-hidden');
       video.pause();
-      setTimeout(() => overlay.remove(), 380);
+      video.currentTime = 0;
+      setTimeout(() => {
+        video.removeAttribute('src');
+        video.load();
+        overlay.remove();
+      }, 380);
     }
 
     video.addEventListener('playing', () => {
