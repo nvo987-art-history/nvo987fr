@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+
+  <url>
+    <loc>https://nvo987.fr/</loc>
+
+    <video:video>
+      <video:title>NVO987</video:title>
+      <video:description>NVO987 video</video:description>
+      <video:content_loc>https://nvo987.fr/video/nvo.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
+    </video:video>
+
+  </url>
+</urlset>
