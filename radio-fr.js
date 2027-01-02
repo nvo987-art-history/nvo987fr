@@ -1,3 +1,4 @@
+
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("fr-radio-bar")) return;
@@ -11,10 +12,31 @@
 
     var style = document.createElement("style");
     style.textContent =
-      "#fr-radio-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:calc(100% - 16px);max-width:680px;margin:12px auto;padding:12px 14px;background:#18181b;color:#f4f4f5;border:1px solid #3f3f46;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.4;box-sizing:border-box}" +
-      "#fr-radio-bar .fr-radio-title{font-size:17px;font-weight:700;color:#facc15;margin-right:4px}" +
-      "#fr-radio-bar .fr-radio-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:2px solid #000000;border-radius:8px;background:#ffffff !important;color:#000000 !important;font-size:15px;font-weight:700;text-decoration:none !important;white-space:nowrap}" +
-      "#fr-radio-bar .fr-radio-btn:hover,#fr-radio-bar .fr-radio-btn:focus{background:#facc15 !important;color:#000000 !important}";
+      "#fr-radio-bar{" +
+        "display:flex;flex-wrap:wrap;align-items:center;justify-content:center;" +
+        "gap:8px;width:calc(100% - 16px);max-width:680px;" +
+        "margin:12px auto;padding:12px 14px;" +
+        "background:#18181b;color:#f4f4f5;" +
+        "border:1px solid #3f3f46;border-radius:12px;" +
+        "font-family:system-ui,-apple-system,sans-serif;" +
+        "font-size:16px;line-height:1.4;box-sizing:border-box" +
+      "}" +
+      "#fr-radio-bar .fr-radio-title{" +
+        "font-size:17px;font-weight:700;color:#facc15;margin-right:4px" +
+      "}" +
+      "#fr-radio-bar .fr-radio-btn{" +
+        "display:inline-flex;align-items:center;justify-content:center;" +
+        "min-height:40px;padding:8px 13px;" +
+        "border:2px solid #000;border-radius:8px;" +
+        "background:#fff!important;color:#000!important;" +
+        "font-size:15px;font-weight:700;" +
+        "text-decoration:none!important;white-space:nowrap" +
+      "}" +
+      "#fr-radio-bar .fr-radio-btn:hover," +
+      "#fr-radio-bar .fr-radio-btn:focus{" +
+        "background:#facc15!important;color:#000!important" +
+      "}";
+
     document.head.appendChild(style);
 
     var bar = document.createElement("div");
@@ -37,11 +59,10 @@
       bar.appendChild(a);
     });
 
-    var meteoBar = document.getElementById("fr-meteo-bar");
     var a11yPanel = document.getElementById("a11y-panel");
-    var anchor = meteoBar || a11yPanel;
-    if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(bar, anchor);
+
+    if (a11yPanel && a11yPanel.parentNode) {
+      a11yPanel.parentNode.insertBefore(bar, a11yPanel);
     } else {
       document.body.appendChild(bar);
     }
