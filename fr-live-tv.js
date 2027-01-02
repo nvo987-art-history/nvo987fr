@@ -59,7 +59,7 @@
 
     var title = document.createElement("span");
     title.className = "fr-tv-title";
-    title.textContent = "LIVE TV FR :";
+    title.textContent = "Télévision en direct :";
     bar.appendChild(title);
 
     channels.forEach(function (channel) {
